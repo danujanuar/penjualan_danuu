@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Detail Produk - Toko Saya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root{--accent:#ff7a18;--muted:#6b7280}
+        body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;padding-top:56px}
+        main{padding:30px 20px;max-width:1200px;margin:0 auto}
+        .product-image-container{width:100%;aspect-ratio:1;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:0 8px 25px rgba(0,0,0,0.08)}
+        .product-image{width:100%;height:100%;object-fit:contain;border-radius:12px;transition: transform 0.5s ease}
+        .image-zoom-container{position:relative;overflow:hidden;border-radius:12px}
+        .image-zoom-container:hover .product-image{transform: scale(1.5)}
+        .image-thumbnails{display:flex;gap:10px;margin-top:15px}
+        .thumbnail{width:80px;height:80px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition: all 0.3s ease}
+        .thumbnail:hover{border-color:var(--accent)}
+        .thumbnail.active{border-color:var(--accent)}
+        .price-main{font-size:2rem;font-weight:700;color:var(--accent)}
+        .rating{color:#fbbf24}
+        .quantity-input{width:80px;text-align:center}
+        .btn-cart{background:var(--accent)!important;border-color:var(--accent)!important;font-weight:600;transition: all 0.3s ease}
+        .btn-cart:hover{background:#ff914d!important;transform: translateY(-2px)}
+        .btn-buy{background:#28a745!important;border-color:#28a745!important;color:white;font-weight:600;transition: all 0.3s ease}
+        .btn-buy:hover{background:#218838!important;transform: translateY(-2px)}
+        .breadcrumb{background:transparent;padding:0}
+        .breadcrumb-item.active{color:var(--muted)}
+        .section-title{font-weight:700;font-size:1.3rem;margin-top:2rem;margin-bottom:1rem;border-left:4px solid var(--accent);padding-left:1rem}
+        .related-card{transition:all 0.3s ease}
+        .related-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.15)}
+        .product-badge{position:absolute;top:15px;right:15px;background:var(--accent);color:white;padding:5px 10px;border-radius:20px;font-size:0.8rem;font-weight:600}
+        .product-features{display:flex;flex-wrap:wrap;gap:15px;margin-top:20px}
+        .feature-item{display:flex;align-items:center;gap:8px}
+        .feature-icon{color:var(--accent);font-size:1.2rem}
+        .tab-content{padding:20px 0}
+        .nav-tabs{border-bottom:2px solid #e5e7eb}
+        .nav-tabs .nav-link{border:none;color:var(--muted);font-weight:500;padding:10px 15px;margin-bottom:-2px;transition: all 0.3s ease}
+        .nav-tabs .nav-link.active{color:var(--accent);border-bottom:2px solid var(--accent);background:transparent}
+        .nav-tabs .nav-link:hover{color:var(--accent)}
+        .review-item{border-bottom:1px solid #e5e7eb;padding-bottom:20px;margin-bottom:20px}
+        .review-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+        .review-header{display:flex;align-items:center;margin-bottom:10px}
+        .review-avatar{width:40px;height:40px;border-radius:50%;margin-right:15px}
+        .review-name{font-weight:600;margin-bottom:0}
+        .review-date{color:var(--muted);font-size:0.9rem}
+        .review-rating{color:#fbbf24;margin-bottom:10px}
+        .review-text{line-height:1.6}
+        .review-form{background:#f8fafc;padding:20px;border-radius:8px;margin-top:20px}
+        .stock-indicator{display:inline-block;padding:5px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;margin-bottom:15px}
+        .in-stock{background:#d4edda;color:#155724}
+        .low-stock{background:#fff3cd;color:#856404}
+        .out-of-stock{background:#f8d7da;color:#721c24}
+        .share-buttons{display:flex;gap:10px;margin-top:20px}
+        .share-btn{width:40px;height:40px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);transition: all 0.3s ease}
+        .share-btn:hover{background:var(--accent);color:white;transform: translateY(-3px)}
+        .price-comparison{background:#f8fafc;padding:15px;border-radius:8px;margin-bottom:20px}
+        .price-comparison-title{font-weight:600;margin-bottom:10px}
+        .price-item{display:flex;justify-content:space-between;margin-bottom:5px}
+        .product-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+        .spec-item{display:flex;flex-direction:column}
+        .spec-label{font-weight:600;color:var(--muted);font-size:0.9rem}
+        .spec-value{font-weight:500}
+        .alert-custom{border-radius:8px;padding:15px;margin-bottom:20px}
+        .alert-success-custom{background:#d4edda;border-color:#c3e6cb;color:#155724}
+        .alert-danger-custom{background:#f8d7da;border-color:#f5c6cb;color:#721c24}
+        .btn-wishlist{background:transparent;border:1px solid #e5e7eb;color:var(--muted);padding:10px 15px;border-radius:6px;font-weight:500;transition: all 0.3s ease}
+        .btn-wishlist:hover{border-color:#dc3545;color:#dc3545;background:rgba(220,53,69,0.05)}
+        .btn-wishlist.active{border-color:#dc3545;color:#dc3545;background:rgba(220,53,69,0.05)}
+        .product-actions{display:flex;gap:10px;margin-top:20px}
+        .quantity-selector{display:flex;align-items:center;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden}
+        .quantity-btn{background:transparent;border:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;transition: all 0.3s ease}
+        .quantity-btn:hover{background:#f0f0f0}
+        .quantity-input{border:none;width:60px;text-align:center;font-weight:600}
+        .product-info-tabs{margin-top:30px}
+        .shipping-info{background:#f8fafc;padding:15px;border-radius:8px;margin-top:20px}
+        .shipping-item{display:flex;align-items:center;margin-bottom:10px}
+        .shipping-item:last-child{margin-bottom:0}
+        .shipping-icon{color:var(--accent);margin-right:10px;font-size:1.2rem}
+        .product-meta{display:flex;flex-wrap:wrap;gap:15px;margin-top:15px}
+        .meta-item{display:flex;align-items:center;color:var(--muted);font-size:0.9rem}
+        .meta-icon{margin-right:5px}
+        @media(max-width:768px){
+            .product-specs{grid-template-columns:1fr}
+            .product-actions{flex-direction:column}
+            .btn-cart,.btn-buy{width:100%}
+        }
+    </style>
+</head>
+<body>
+    <div id="page-loader" class="page-loader">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Memuat…</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-shop me-2"></i>Toko Saya
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="alamat.html">Alamat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item position-relative">
+                            <a class="nav-link" href="checkout.html">
+                                <i class="bi bi-cart3 me-1"></i>Keranjang 
+                                <span class="badge bg-danger rounded-pill position-absolute top-0 end-0" id="cart-count" style="display:none">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                <li class="breadcrumb-item active" id="breadcrumb-product">Produk</li>
+            </ol>
+        </nav>
+
+        <!-- Product Detail -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="image-zoom-container">
+                    <img id="product-image" src="" alt="" class="product-image" />
+                    <div class="product-badge" id="product-badge">Terlaris</div>
+                </div>
+                <div class="image-thumbnails" id="image-thumbnails">
+                    <!-- Thumbnails will be added dynamically -->
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div>
+                    <h1 id="product-title" class="h2 mb-2"></h1>
+                    <p class="text-muted mb-3">SKU: <span id="product-id"></span></p>
+                    <div class="mb-3">
+                        <span class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span class="ms-2 text-muted">(45 ulasan)</span>
+                        </span>
+                    </div>
+                    <p class="price-main mb-3">Rp <span id="product-price">0</span></p>
+                    <div id="stock-status" class="stock-indicator in-stock">Tersedia</div>
+                    <p class="text-muted mb-4">
+                        <strong>Kategori:</strong> <span class="badge bg-info text-dark" id="product-category"></span>
+                    </p>
+                    <p id="product-description" class="lead text-dark mb-4"></p>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector me-3">
+                            <button class="quantity-btn" id="decrease-qty">
+                                <i class="bi bi-dash"></i>
+                            </button>
+                            <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="999">
+                            <button class="quantity-btn" id="increase-qty">
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-lg btn-cart" id="add-to-cart-btn">
+                            <i class="bi bi-cart-plus me-2"></i>Tambah ke Keranjang
+                        </button>
+                        <button class="btn btn-lg btn-buy" id="buy-now-btn">
+                            <i class="bi bi-lightning me-2"></i>Beli Sekarang
+                        </button>
+                        <button class="btn btn-wishlist" id="wishlist-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="share-buttons">
+                        <button class="share-btn" title="Bagikan ke Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button class="share-btn" title="Bagikan ke Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </button>
+                        <button class="share-btn" title="Bagikan ke WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </button>
+                        <button class="share-btn" title="Salin link">
+                            <i class="bi bi-link-45deg"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-truck meta-icon"></i>
+                            Pengiriman 1-3 hari
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-shield-check meta-icon"></i>
+                            Garansi 30 hari
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-arrow-repeat meta-icon"></i>
+                            Bisa dikembalikan
+                        </div>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h5 class="mb-3">Informasi Pengiriman</h5>
+                        <div class="shipping-item">
+                            <i class="bi bi-truck shipping-icon"></i>
+                            <div>Gratis ongkir untuk pembelian minimal Rp 100.000</div>
+                        </div>
+                        <div class="shipping-item">
+                            <i class="bi bi-geo-alt shipping-icon"></i>
+                            <div>Pengiriman ke seluruh Indonesia</div>
+                        </div>
+                        <div class="shipping-item">
+                            <i class="bi bi-box-seam shipping-icon"></i>
+                            <div>Packing aman dan rapi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-info-tabs">
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">Deskripsi</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">Spesifikasi</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">Ulasan</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="productTabContent">
+                <div class="tab-pane fade show active" id="description" role="tabpanel">
+                    <p id="product-full-description"></p>
+                </div>
+                <div class="tab-pane fade" id="specs" role="tabpanel">
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Kategori</span>
+                            <span class="spec-value" id="spec-category">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Berat</span>
+                            <span class="spec-value">500 gram</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Dimensi</span>
+                            <span class="spec-value">20 x 15 x 10 cm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Garansi</span>
+                            <span class="spec-value">30 hari</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    <div id="reviews-list">
+                        <!-- Reviews will be added dynamically -->
+                    </div>
+                    <div class="review-form">
+                        <h5 class="mb-3">Tulis Ulasan</h5>
+                        <form id="review-form">
+                            <div class="mb-3">
+                                <label for="review-name" class="form-label">Nama</label>
+                                <input type="text" class="form-control" id="review-name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="review-rating" class="form-label">Rating</label>
+                                <select class="form-select" id="review-rating" required>
+                                    <option value="5">5 - Sangat Baik</option>
+                                    <option value="4">4 - Baik</option>
+                                    <option value="3">3 - Cukup</option>
+                                    <option value="2">2 - Kurang</option>
+                                    <option value="1">1 - Sangat Kurang</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="review-text" class="form-label">Ulasan</label>
+                                <textarea class="form-control" id="review-text" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Kirim Ulasan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="section-title">Produk Terkait</div>
+        <div class="row" id="related-products">
+            <div class="col-12 text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Memuat…</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Placeholder -->
+    <footer id="site-footer" class="mt-5"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="page-loader.js"></script>
+    <script src="product-detail.js"></script>
+</body>
+</html>

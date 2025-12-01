@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tentang - Toko Saya</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--accent:#ff7a18;--muted:#6b7280}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;padding-top:56px}
+    main{padding:30px 20px;max-width:1200px;margin:0 auto;min-height:calc(100vh - 200px)}
+    main h2{font-size:2rem;font-weight:700;margin-bottom:24px;color:#1f2937}
+    main p{font-size:1rem;line-height:1.6;color:var(--muted);margin-bottom:16px}
+    .page-loader{position:fixed;inset:0;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;z-index:9999}
+    .about-hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:60px 20px;border-radius:12px;margin-bottom:40px;text-align:center}
+    .about-hero h1{font-size:2.5rem;font-weight:700;margin-bottom:20px}
+    .about-hero p{font-size:1.2rem;opacity:0.9;margin-bottom:0}
+    .about-content{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px}
+    @media(max-width:768px){.about-content{grid-template-columns:1fr}}
+    .about-card{background:#fff;border-radius:12px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,0.05);height:100%;transition: transform 0.3s ease}
+    .about-card:hover{transform:translateY(-5px)}
+    .about-icon{font-size:3rem;color:var(--accent);margin-bottom:20px}
+    .about-title{font-size:1.3rem;font-weight:600;margin-bottom:15px;color:#333}
+    .team-section{margin-bottom:50px}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px}
+    .team-member{text-align:center}
+    .team-avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:4px solid #fff;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+    .team-name{font-size:1.2rem;font-weight:600;margin-bottom:5px}
+    .team-role{color:var(--muted);margin-bottom:15px}
+    .team-social{display:flex;justify-content:center;gap:10px}
+    .social-link{width:40px;height:40px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);transition: all 0.3s ease}
+    .social-link:hover{background:var(--accent);color:white;transform: translateY(-3px)}
+    .stats-section{background:#f8fafc;padding:50px 20px;border-radius:12px;margin-bottom:40px}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;text-align:center}
+    .stat-number{font-size:3rem;font-weight:700;color:var(--accent);margin-bottom:10px}
+    .stat-label{color:var(--muted);font-size:1.1rem}
+    .timeline{position:relative;padding-left:30px}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:#e5e7eb}
+    .timeline-item{position:relative;margin-bottom:30px}
+    .timeline-item::before{content:'';position:absolute;left:-34px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+    .timeline-date{color:var(--accent);font-weight:600;margin-bottom:5px}
+    .timeline-title{font-weight:600;margin-bottom:5px}
+    .timeline-desc{color:var(--muted)}
+    .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+    .value-card{background:#fff;border-radius:12px;padding:25px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.05);transition: transform 0.3s ease}
+    .value-card:hover{transform:translateY(-5px)}
+    .value-icon{font-size:2.5rem;color:var(--accent);margin-bottom:15px}
+    .value-title{font-weight:600;margin-bottom:10px}
+    .value-desc{color:var(--muted);line-height:1.6}
+  </style>
+</head>
+<body>
+  <div id="page-loader" class="page-loader">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Memuat…</span>
+    </div>
+  </div>
+  
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-shop me-2"></i>Toko Saya
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavTg" aria-controls="navbarNavTg" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavTg">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="alamat.html">Alamat</a></li>
+            <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            <li class="nav-item"><a class="nav-link active" href="tentang.html">Tentang</a></li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item position-relative">
+              <a class="nav-link" href="checkout.html">
+                <i class="bi bi-cart3 me-1"></i>Keranjang 
+                <span class="badge bg-danger rounded-pill position-absolute top-0 end-0" id="cart-count" style="display:none">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="about-hero">
+      <h1><i class="bi bi-building me-3"></i>Tentang Toko Saya</h1>
+      <p>Kami berkomitmen untuk menyediakan produk berkualitas dengan harga terjangkau untuk kebutuhan sehari-hari Anda</p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-card">
+        <i class="bi bi-lightbulb about-icon"></i>
+        <h3 class="about-title">Visi Kami</h3>
+        <p>Menjadi toko online terpercaya yang menyediakan berbagai produk berkualitas dengan harga terjangkau, serta memberikan pengalaman berbelanja yang menyenangkan dan mudah bagi pelanggan.</p>
+      </div>
+      
+      <div class="about-card">
+        <i class="bi bi-bullseye about-icon"></i>
+        <h3 class="about-title">Misi Kami</h3>
+        <p>Menyediakan produk berkualitas dengan harga kompetitif, memberikan pelayanan terbaik, dan terus berinovasi untuk memenuhi kebutuhan pelanggan yang terus berkembang.</p>
+      </div>
+    </div>
+
+    <section class="stats-section">
+      <div class="container">
+        <h2 class="text-center mb-5">Pencapaian Kami</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number" data-target="1000">0</div>
+            <div class="stat-label">Produk Terjual</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Pelanggan Puas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Produk Variasi</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Tahun Pengalaman</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <h2 class="text-center mb-5">Tim Kami</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="https://picsum.photos/seed/ceo/150/150.jpg" alt="CEO" class="team-avatar">
+          <h3 class="team-name">Ahmad Wijaya</h3>
+          <p class="team-role">CEO & Founder</p>
+          <div class="team-social">
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://picsum.photos/seed/cto/150/150.jpg" alt="CTO" class="team-avatar">
+          <h3 class="team-name">Siti Rahayu</h3>
+          <p class="team-role">CTO</p>
+          <div class="team-social">
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://picsum.photos/seed/cmo/150/150.jpg" alt="CMO" class="team-avatar">
+          <h3 class="team-name">Budi Santoso</h3>
+          <p class="team-role">CMO</p>
+          <div class="team-social">
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://picsum.photos/seed/coo/150/150.jpg" alt="COO" class="team-avatar">
+          <h3 class="team-name">Dewi Lestari</h3>
+          <p class="team-role">COO</p>
+          <div class="team-social">
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-5">Sejarah Kami</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2019</div>
+          <div class="timeline-title">Berdiri</div>
+          <div class="timeline-desc">Toko Saya didirikan dengan visi menyediakan produk berkualitas dengan harga terjangkau.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2020</div>
+          <div class="timeline-title">Ekspansi Produk</div>
+          <div class="timeline-desc">Menambah berbagai kategori produk untuk memenuhi kebutuhan pelanggan yang lebih beragam.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2021</div>
+          <div class="timeline-title">Digitalisasi</div>
+          <div class="timeline-desc">Meluncurkan platform online untuk memudahkan pelanggan berbelanja dari mana saja.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2022</div>
+          <div class="timeline-title">Penghargaan</div>
+          <div class="timeline-desc">Menerima penghargaan sebagai toko online terbaik dalam kategori pelayanan pelanggan.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2023</div>
+          <div class="timeline-title">Inovasi Berkelanjutan</div>
+          <div class="timeline-desc">Terus berinovasi dengan menambah fitur-fitur baru dan meningkatkan kualitas layanan.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-5">Nilai-Nilai Kami</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <i class="bi bi-shield-check value-icon"></i>
+          <h3 class="value-title">Kepercayaan</h3>
+          <p class="value-desc">Kami membangun kepercayaan dengan produk berkualitas dan pelayanan yang jujur.</p>
+        </div>
+        <div class="value-card">
+          <i class="bi bi-heart value-icon"></i>
+          <h3 class="value-title">Kepedulian</h3>
+          <p class="value-desc">Selalu memprioritaskan kepuasan dan kebutuhan pelanggan dalam setiap keputusan.</p>
+        </div>
+        <div class="value-card">
+          <i class="bi bi-lightning value-icon"></i>
+          <h3 class="value-title">Inovasi</h3>
+          <p class="value-desc">Terus berinovasi untuk memberikan pengalaman berbelanja yang lebih baik.</p>
+        </div>
+        <div class="value-card">
+          <i class="bi bi-people value-icon"></i>
+          <h3 class="value-title">Kerjasama</h3>
+          <p class="value-desc">Bekerja sama sebagai tim untuk mencapai tujuan bersama yang lebih baik.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="page-loader.js"></script>
+  <script>
+    // Update cart badge
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-count');
+      if (total > 0) {
+        badge.textContent = total;
+        badge.style.display = 'inline-block';
+      }
+      
+      // Load footer
+      fetch('footer.html')
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById('site-footer').innerHTML = html;
+        })
+        .catch(error => console.error('Error loading footer:', error));
+      
+      // Animated counter for statistics
+      const counters = document.querySelectorAll('.stat-number');
+      const speed = 200;
+      
+      const animateCounter = (counter) => {
+        const target = +counter.getAttribute('data-target');
+        const increment = target / speed;
+        
+        const updateCount = () => {
+          const count = +counter.innerText;
+          
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 1);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        
+        updateCount();
+      };
+      
+      // Intersection Observer for animation trigger
+      const observerOptions = {
+        threshold: 0.5
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      counters.forEach(counter => {
+        observer.observe(counter);
+      });
+    });
+  </script>
+</body>
+</html>
